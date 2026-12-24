@@ -112,16 +112,17 @@ public class RealityFractureBoosterTest extends CardMockTestCase {
         assertEquals(counts.getOrDefault(rarity, 0) / cards, expected, tolerance, rarity.toString());
     }
 
+    /** Fails if the count of a slot in Booster= is not the size of the whole sheets it deals. */
     @Test
-    public void otherSlotBasedBoostersKeepTheirSize() {
+    public void slotCountsMatchTheCardsDealt() {
         int checked = 0;
-        for (SealedTemplate other : FModel.getMagicDb().getBoosters()) {
-            if (!(other instanceof SealedTemplateWithSlots)) {
+        for (SealedTemplate template : FModel.getMagicDb().getBoosters()) {
+            if (!(template instanceof SealedTemplateWithSlots)) {
                 continue;
             }
             for (int i = 0; i < 200; i++) {
-                assertEquals(BoosterGenerator.getBoosterPack(other).size(), other.getNumberOfCardsExpected(),
-                        other.getEdition());
+                assertEquals(BoosterGenerator.getBoosterPack(template).size(), template.getNumberOfCardsExpected(),
+                        template.getEdition());
             }
             checked++;
         }

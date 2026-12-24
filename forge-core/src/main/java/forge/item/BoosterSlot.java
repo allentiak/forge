@@ -5,6 +5,16 @@ import java.util.TreeMap;
 
 import forge.util.MyRandom;
 
+/**
+ * A named slot of a booster, read from its section in an edition file:
+ * <ul>
+ * <li>{@code Base=<sheet>}: the sheet the slot draws from by default</li>
+ * <li>{@code Replace=<chance> <sheet>}: draws from this sheet instead, with the given chance</li>
+ * <li>{@code ExcludeDrawnNames=true}: never draws a name that an earlier slot in {@code Booster=} has drawn</li>
+ * </ul>
+ * A {@code wholeSheet(...)} deals every card of the sheet, so the count of the slot in {@code Booster=} must be
+ * the size of the sheet, e.g. {@code 2 EchoedPair} for sheets of two cards.
+ */
 public class BoosterSlot {
     private final String slotName;
     private String baseRarity;
