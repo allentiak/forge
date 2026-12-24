@@ -4,15 +4,16 @@ Date=2026-10-13
 Name=Alchemy: Reality Fracture
 Type=Online
 ScryfallCode=YFRA
-BoosterSlots=Common,Common-SPG,Alchemy,Uncommon,RareMythic,Land,Wildcard,WildcardFoil,EchoedPair
-Booster=5 Common, 1 Common-SPG, 1 Alchemy, 1 Uncommon, 3 EchoedPair, 1 RareMythic, 1 Wildcard, 1 WildcardFoil+, 1 Land
+# Same slots as Reality Fracture.txt, plus the Alchemy slot
+BoosterSlots=Common,Common-SPG,Alchemy,Uncommon,RareMythic,Land,Wildcard,WildcardFoil,EchoedPair,EchoedThird
+Booster=5 Common, 1 Common-SPG, 1 Alchemy, 1 Uncommon, 2 EchoedPair, 1 EchoedThird, 1 RareMythic, 1 Wildcard, 1 WildcardFoil+, 1 Land
 
 [Common]
 Base=Common:fromSheet("FRA cards")
 
 [Common-SPG]
 Base=Common:fromSheet("FRA cards")
-Replace=0.0182F RareMythic:fromSheet("FRA special guests")
+Replace=.018182F fromSheet("FRA special guests")
 
 [Alchemy]
 #Extra slot. 55% uncommon, and each rare twice each mythic. 16 rares and 5 mythics make those 38.92% and 6.08%.
@@ -21,56 +22,91 @@ Replace=0.389189F Rare:fromSheet("YFRA cards")
 Replace=0.060811F Mythic:fromSheet("YFRA cards")
 
 [Uncommon]
-Base=Uncommon:fromSheet("FRA cards"):!fromSheet("FRA echoed pair")
-Replace=0.038F Uncommon:fromSheet("FRA braintwister")
+Base=fromSheet("FRA play uncommon")
 
 [Wildcard]
-Base=Common:fromSheet("FRA cards")
-Replace=0.74F Uncommon:fromSheet("FRA cards"):!fromSheet("FRA echoed pair")
-Replace=0.03F Uncommon:fromSheet("FRA braintwister")
+Base=fromSheet("FRA play uncommon")
+Replace=.23F Common:fromSheet("FRA cards")
 
 [EchoedPair]
-Base=Uncommon:fromSheet("FRA echoed pair")
-Replace=0.067F Rare:fromSheet("FRA echoed pair")
-Replace=0.014F Mythic:fromSheet("FRA echoed pair")
-Replace=0.017F Uncommon:fromSheet("FRA borderless echoed pair")
-Replace=0.0094F Rare:fromSheet("FRA borderless echoed pair")
-Replace=0.0036F Mythic:fromSheet("FRA borderless echoed pair")
-#This is known to be incorrect, but currently unable to assign these cards as a pair, so this will at least fill the slot
+Base=wholeSheet("FRA pair yuriko")
+Replace=.027473F wholeSheet("FRA pair arni")
+Replace=.027473F wholeSheet("FRA pair danitha")
+Replace=.027473F wholeSheet("FRA pair edgar")
+Replace=.024038F wholeSheet("FRA pair fblthp")
+Replace=.027473F wholeSheet("FRA pair gallia")
+Replace=.027473F wholeSheet("FRA pair ghalta")
+Replace=.027473F wholeSheet("FRA pair hapatra")
+Replace=.027473F wholeSheet("FRA pair jiang yanggu")
+Replace=.027473F wholeSheet("FRA pair kiora")
+Replace=.027473F wholeSheet("FRA pair koth")
+Replace=.027473F wholeSheet("FRA pair loot")
+Replace=.027473F wholeSheet("FRA pair mabel")
+Replace=.024038F wholeSheet("FRA pair marwyn")
+Replace=.027473F wholeSheet("FRA pair pia")
+Replace=.027473F wholeSheet("FRA pair proft")
+Replace=.027473F wholeSheet("FRA pair rescue girl")
+Replace=.027473F wholeSheet("FRA pair ruric thar")
+Replace=.027473F wholeSheet("FRA pair saheeli")
+Replace=.027472F wholeSheet("FRA pair tetsuko")
+Replace=.024038F wholeSheet("FRA pair teyo")
+Replace=.024038F wholeSheet("FRA pair thalia")
+Replace=.027472F wholeSheet("FRA pair tinybones")
+Replace=.027472F wholeSheet("FRA pair tomik")
+Replace=.027472F wholeSheet("FRA pair traxos")
+Replace=.027472F wholeSheet("FRA pair way cryomancer")
+Replace=.027472F wholeSheet("FRA pair way deathbringer")
+Replace=.027472F wholeSheet("FRA pair way healer")
+Replace=.027472F wholeSheet("FRA pair way mentor")
+Replace=.027472F wholeSheet("FRA pair way mind sculptor")
+Replace=.024038F wholeSheet("FRA pair winter")
+Replace=.027472F wholeSheet("FRA pair yargle")
+Replace=.027472F wholeSheet("FRA pair yoshimaru")
+Replace=.003434F wholeSheet("FRA pair fblthp borderless")
+Replace=.003434F wholeSheet("FRA pair marwyn borderless")
+Replace=.003434F wholeSheet("FRA pair teyo borderless")
+Replace=.003434F wholeSheet("FRA pair thalia borderless")
+Replace=.003434F wholeSheet("FRA pair winter borderless")
+Replace=.009615F wholeSheet("FRA pair gideon")
+Replace=.009615F wholeSheet("FRA pair jace tam")
+Replace=.009615F wholeSheet("FRA pair karn")
+Replace=.009615F wholeSheet("FRA pair liliana")
+Replace=.009615F wholeSheet("FRA pair lyra")
+Replace=.009615F wholeSheet("FRA pair samut")
+Replace=.009615F wholeSheet("FRA pair vraska")
+Replace=.001374F wholeSheet("FRA pair gideon borderless")
+Replace=.001374F wholeSheet("FRA pair jace tam borderless")
+Replace=.001374F wholeSheet("FRA pair karn borderless")
+Replace=.001374F wholeSheet("FRA pair liliana borderless")
+Replace=.001374F wholeSheet("FRA pair lyra borderless")
+Replace=.001374F wholeSheet("FRA pair samut borderless")
+Replace=.001374F wholeSheet("FRA pair vraska borderless")
+Replace=.004808F wholeSheet("FRA pair ajani")
+Replace=.004808F wholeSheet("FRA pair chandra")
+Replace=.004808F wholeSheet("FRA pair garruk")
+Replace=.000687F wholeSheet("FRA pair ajani borderless")
+Replace=.000687F wholeSheet("FRA pair chandra borderless")
+Replace=.000687F wholeSheet("FRA pair garruk borderless")
+
+[EchoedThird]
+ExcludeDrawnNames=true
+Base=Uncommon:fromSheet("FRA echoed third")
+Replace=.076923F Rare:fromSheet("FRA echoed third")
+Replace=.016484F Mythic:fromSheet("FRA echoed third")
 
 [RareMythic]
-Base=Rare:fromSheet("FRA cards"):!fromSheet("FRA echoed pair")
-Replace=0.148F Mythic:fromSheet("FRA cards"):!fromSheet("FRA echoed pair")
-Replace=0.01F Rare:fromSheet("FRA shattered mirror")
-Replace=0.0048F Mythic:fromSheet("FRA shattered mirror")
-Replace=0.038F Rare:fromSheet("FRA sculptors stronghold")
-Replace=0.01F Mythic:fromSheet("FRA sculptors stronghold")
-Replace=0.031F Rare:fromSheet("FRA braintwister")
-Replace=0.0042F Mythic:fromSheet("FRA braintwister")
-Replace=0.01F Rare:fromSheet("FRA portal view land")
+Base=fromSheet("FRA play rare mythic")
 
 [WildcardFoil]
-Base=Common:fromSheet("FRA cards")
-Replace=0.405F Uncommon:fromSheet("FRA cards")
-Replace=0.06F Rare:fromSheet("FRA cards")
-Replace=0.012F Mythic:fromSheet("FRA cards")
-Replace=0.008407F Uncommon:fromSheet("FRA echoed pair")
-Replace=0.002942F Rare:fromSheet("FRA echoed pair")
-Replace=0.0007006F Mythic:fromSheet("FRA echoed pair")
-Replace=0.005932F Uncommon:fromSheet("FRA braintwister")
-Replace=0.003503F Rare:fromSheet("FRA braintwister")
-Replace=0.0003503F Mythic:fromSheet("FRA braintwister")
-Replace=0.004203F Rare:fromSheet("FRA sculptors stronghold")
-Replace=0.0008173F Mythic:fromSheet("FRA sculptors stronghold")
-Replace=0.001168F Rare:fromSheet("FRA portal view land")
+Base=fromSheet("FRA play foil")
 
 [Land]
 Base=BasicLand:fromSheet("FRA dual basic")
-Replace=.109F BasicLand:fromSheet("FRA dual basic")+
-Replace=.146F BasicLand:fromSheet("FRA basic frame")
-Replace=.036F BasicLand:fromSheet("FRA basic frame")+
-Replace=.218F fromSheet("FRA tower")
-Replace=.055F fromSheet("FRA tower")+
+Replace=.109091F BasicLand:fromSheet("FRA dual basic")+
+Replace=.145454F BasicLand:fromSheet("FRA basic frame")
+Replace=.036364F BasicLand:fromSheet("FRA basic frame")+
+Replace=.218182F fromSheet("FRA tower")
+Replace=.054545F fromSheet("FRA tower")+
 
 [cards]
 1 M Oko, Lord of the Fae @Billy Christian
